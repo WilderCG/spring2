@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bikestores Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { border-bottom: 2px solid #007bff; padding-bottom: 5px; color: #333; }
+        ul { list-style-type: square; padding-left: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>🚲 Panel de Control Bikestores</h1>
+
+<div class="grid">
+    <div class="card">
+        <h2>1. Catálogo básico: Trek (2016)</h2>
+        <ul>
+            <li th:each="bici : ${listaBicicletas}">
+                <strong th:text = "${bici.name}">Nombre de la bici</strong> -
+                $<span th:text ="${bici.listPrice}">0.00</span>
+            </li>
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>
